@@ -35,6 +35,41 @@ defmodule Portfolio.ProjectsTest do
     end
   end
 
+  describe "filter_tags/1" do
+    import Portfolio.ProjectsFixtures
+
+    test "returns unique tags, sorted, without tags every project has" do
+      assert Projects.filter_tags([weather(), meetup(), telemetry()]) ==
+               ["LiveView", "Nerves", "Telemetry"]
+    end
+
+    test "returns no tags for a single project" do
+      assert Projects.filter_tags([weather()]) == []
+    end
+
+    test "returns no tags for no projects" do
+      assert Projects.filter_tags([]) == []
+    end
+  end
+
+  describe "filter/2" do
+    import Portfolio.ProjectsFixtures
+
+    test "nil tag returns all projects" do
+      projects = [weather(), meetup(), telemetry()]
+      assert Projects.filter(projects, nil) == projects
+    end
+
+    test "returns projects with the tag, in original order" do
+      assert Projects.filter([weather(), meetup(), telemetry()], "LiveView") ==
+               [meetup(), telemetry()]
+    end
+
+    test "matching is exact and case-sensitive" do
+      assert Projects.filter([weather(), meetup(), telemetry()], "liveview") == []
+    end
+  end
+
   describe "Project struct" do
     test "defaults optional fields" do
       assert %Project{repo_url: nil, demo_url: nil, screenshots: []} = @a
