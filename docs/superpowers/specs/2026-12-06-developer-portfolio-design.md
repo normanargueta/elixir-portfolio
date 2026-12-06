@@ -126,10 +126,22 @@ which APIs to look at, how to verify) rather than finished code.
   explains from scratch — scene/camera/renderer, `requestAnimationFrame`,
   resize, GPU disposal, hook lifecycle.
 
-## Open and owned by STO-31 (author decides, with mockups)
+## Visual identity (STO-31) — decided 2026-12-06: "A · Terminal Night"
 
-Typography, dark palette, hero visual concept, section order. Done before
-STO-32 visual polish; STO-30 and the data module don't depend on it.
+Mockups: https://claude.ai/artifact/1K9i8f1X76Aa1zRpHX1Fko (B and C were
+the alternatives).
+
+- **Type:** JetBrains Mono for headings and labels, Inter for body and UI
+  (Google Fonts).
+- **Palette:** page `#0B0D12`, card `#10131A`, raised `#171B24`, text
+  `#E6E8EE`, muted text `#A9B0BE`, accent Elixir purple `#A78BFA`, link/tag
+  `#C4B5FD`, hairline `#262B36`, control border `#5C6478`. All text pairs
+  ≥ 7:1; control borders ≥ 3:1.
+- **Hero:** slow-rotating wireframe icosahedron in accent purple, right of
+  the headline on desktop, above it on mobile. Headline/CTA are HTML.
+- **Sections:** nav (About, Projects, Contact) → hero → about → projects
+  (filter chips + 3-column cards, 1 column on mobile) → contact.
+- Logo wordmark `norman.ex`.
 
 ## Left to the builder
 
