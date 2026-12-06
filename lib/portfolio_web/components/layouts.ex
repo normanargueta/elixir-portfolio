@@ -11,17 +11,16 @@ defmodule PortfolioWeb.Layouts do
   # and other static content.
   embed_templates "layouts/*"
 
-  @doc """
-  Renders your app layout.
+  @nav_links [{"About", "#about"}, {"Projects", "#projects"}, {"Contact", "#contact"}]
 
-  This function is typically invoked from every template,
-  and it often contains your application menu, sidebar,
-  or similar.
+  @doc """
+  The site layout: skip link, header navigation (with a mobile menu),
+  main content and footer.
 
   ## Examples
 
       <Layouts.app flash={@flash}>
-        <h1>Content</h1>
+        <section id="about">...</section>
       </Layouts.app>
 
   """
@@ -34,40 +33,77 @@ defmodule PortfolioWeb.Layouts do
   slot :inner_block, required: true
 
   def app(assigns) do
+    assigns = assign(assigns, :nav_links, @nav_links)
+
     ~H"""
-    <header class="navbar px-4 sm:px-6 lg:px-8">
-      <div class="flex-1">
-        <a href="/" class="flex-1 flex w-fit items-center gap-2">
-          <img src={~p"/images/logo.svg"} width="36" />
-          <span class="text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</span>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-content"
+    >
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-base-100/90 backdrop-blur">
+      <nav
+        aria-label="Main"
+        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-10"
+      >
+        <a href={~p"/"} class="font-mono text-base font-bold text-base-content">
+          norman<span class="text-primary">.ex</span>
         </a>
-      </div>
-      <div class="flex-none">
-        <ul class="flex px-1 space-x-4 items-center">
-          <li>
-            <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
-          </li>
-          <li>
-            <a href="https://github.com/phoenixframework/phoenix" class="btn btn-ghost">GitHub</a>
-          </li>
-          <li>
-            <a href="https://phoenix.hexdocs.pm/overview.html" class="btn btn-primary">
-              Get Started <span aria-hidden="true">&rarr;</span>
+
+        <ul class="hidden items-center gap-7 text-sm md:flex">
+          <li :for={{label, href} <- @nav_links}>
+            <a href={nav_href(href)} class="text-base-content/80 hover:text-base-content">
+              {label}
             </a>
           </li>
         </ul>
-      </div>
+
+        <button
+          type="button"
+          class="inline-flex size-11 items-center justify-center rounded-lg border border-line-strong md:hidden"
+          aria-label="Menu"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          phx-click={
+            JS.toggle(to: "#mobile-menu")
+            |> JS.toggle_attribute({"aria-expanded", "true", "false"})
+          }
+        >
+          <.icon name="hero-bars-3" class="size-5" />
+        </button>
+      </nav>
+
+      <ul
+        id="mobile-menu"
+        class="hidden border-t border-line px-4 pb-4 md:hidden"
+        phx-click={JS.hide(to: "#mobile-menu")}
+      >
+        <li :for={{label, href} <- @nav_links}>
+          <a href={nav_href(href)} class="block py-3 text-base-content/90">{label}</a>
+        </li>
+      </ul>
     </header>
 
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
-        {render_slot(@inner_block)}
-      </div>
+    <main id="main" tabindex="-1" class="focus:outline-none">
+      {render_slot(@inner_block)}
     </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted sm:px-6 lg:px-10">
+        <span class="font-mono">norman<span class="text-primary">.ex</span></span>
+        <span>Built with Phoenix LiveView and Three.js</span>
+      </div>
+    </footer>
 
     <.flash_group flash={@flash} />
     """
   end
+
+  # Section anchors live on the home page; prefix "/" so they also work
+  # from case-study pages.
+  defp nav_href("#" <> _ = anchor), do: "/" <> anchor
 
   @doc """
   Shows the flash group with standard titles and content.
