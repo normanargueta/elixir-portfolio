@@ -18,6 +18,7 @@ defmodule PortfolioWeb.Router do
     pipe_through :browser
 
     live "/", HomeLive
+    live "/projects/:slug", ProjectLive
   end
 
   # Other scopes may use custom stacks.

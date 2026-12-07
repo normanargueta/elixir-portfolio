@@ -4,6 +4,8 @@ defmodule PortfolioWeb.HomeLive do
   """
   use PortfolioWeb, :live_view
 
+  import PortfolioWeb.ProjectComponents
+
   alias Portfolio.Projects
 
   @impl true
@@ -11,8 +13,28 @@ defmodule PortfolioWeb.HomeLive do
     {:ok,
      socket
      |> assign(:page_title, "Elixir engineer")
-     |> assign(:projects, Projects.all())}
+     |> assign(:projects, Projects.all())
+     |> assign(:tags, Projects.filter_tags(Projects.all()))}
   end
+
+  # The URL is the source of truth for the filter: links and back/forward work.
+  # Unknown values (typos, stale links, injection attempts) fall back to "All".
+  @impl true
+  def handle_params(params, _uri, socket) do
+    selected = if params["tech"] in socket.assigns.tags, do: params["tech"]
+
+    {:noreply,
+     socket
+     |> assign(:selected, selected)
+     |> assign(:visible, Projects.filter(socket.assigns.projects, selected))}
+  end
+
+  @impl true
+  def handle_event("filter", %{"tech" => tech}, socket),
+    do: {:noreply, push_patch(socket, to: ~p"/?#{[tech: tech]}")}
+
+  def handle_event("filter", _params, socket),
+    do: {:noreply, push_patch(socket, to: ~p"/")}
 
   @impl true
   def render(assigns) do
@@ -53,7 +75,12 @@ defmodule PortfolioWeb.HomeLive do
         <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-10">
           <h2 class="text-2xl font-bold">Projects</h2>
           <p :if={@projects == []} class="mt-4 text-muted">Projects are on their way.</p>
-          <%!-- Gallery and filters: STO-34 --%>
+          <div :if={@projects != []} class="mt-6 flex flex-col gap-6">
+            <.tag_filter :if={@tags != []} tags={@tags} selected={@selected} />
+            <div id="project-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <.project_card :for={project <- @visible} project={project} />
+            </div>
+          </div>
         </div>
       </section>
 
