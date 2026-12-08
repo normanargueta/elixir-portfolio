@@ -66,7 +66,15 @@ if config_env() == :prod do
       # for details about using IPv6 vs IPv4 and loopback vs public addresses.
       ip: {0, 0, 0, 0, 0, 0, 0, 0}
     ],
-    secret_key_base: secret_key_base
+    secret_key_base: secret_key_base,
+    # LiveView only accepts sockets from these hosts. PHX_HOST is always
+    # allowed; PHX_EXTRA_HOSTS (comma-separated) adds e.g. the .fly.dev name
+    # when PHX_HOST is a custom domain.
+    check_origin:
+      Enum.map(
+        [host | String.split(System.get_env("PHX_EXTRA_HOSTS", ""), ",", trim: true)],
+        &("//" <> String.trim(&1))
+      )
 
   # ## SSL Support
   #
