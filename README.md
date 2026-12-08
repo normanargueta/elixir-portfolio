@@ -9,7 +9,7 @@ Part of the Elixir Engineering Sprint (week 1). Design and trade-offs:
 
 ## Live demo
 
-Coming with the first deploy.
+https://norman-argueta-portfolio.fly.dev
 
 ## Stack
 
