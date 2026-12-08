@@ -71,7 +71,7 @@ defmodule PortfolioWeb.ProjectComponents do
         src={@shot.src}
         alt={@shot.alt}
         loading="lazy"
-        class="aspect-video w-full border-b border-line object-cover"
+        class="aspect-video w-full border-b border-line object-cover object-top"
       />
       <div class="flex flex-1 flex-col gap-3 p-5">
         <h3 class="text-lg font-bold">

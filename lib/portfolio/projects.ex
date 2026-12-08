@@ -66,7 +66,15 @@ defmodule Portfolio.Projects do
           "agent step over server-sent events, and :telemetry for token and cost totals. " <>
           "It ends in a research-assistant capstone.",
       tags: ["Elixir", "AI", "MCP", "Nx"],
-      repo_url: "https://github.com/normanargueta/elixir-claude-agents"
+      repo_url: "https://github.com/normanargueta/elixir-claude-agents",
+      screenshots: [
+        %{
+          src: "/images/projects/elixir-claude-agents.webp",
+          alt:
+            "The research assistant web UI: one streamed step calling the knowledge_base and " <>
+              "web_search tools, then a formatted answer ending in a list of sources"
+        }
+      ]
     },
     %Project{
       slug: "gem-el-salvador",
