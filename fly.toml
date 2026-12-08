@@ -10,7 +10,7 @@ primary_region = 'iad'
   dockerfile = 'Dockerfile'
 
 [env]
-  PHX_HOST = 'norman-argueta-portfolio.fly.dev'
+  PHX_HOST = 'ex.normanargueta.io'
   PORT = '8080'
 
 [http_service]
