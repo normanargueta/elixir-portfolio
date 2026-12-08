@@ -98,6 +98,11 @@ defmodule PortfolioWeb.HomeLive do
             <li>
               <a href="https://github.com/normanargueta" class="link link-secondary">GitHub</a>
             </li>
+            <li>
+              <a href="https://www.linkedin.com/in/norman-argueta/" class="link link-secondary">
+                LinkedIn
+              </a>
+            </li>
           </ul>
         </div>
       </section>

@@ -45,6 +45,13 @@ defmodule PortfolioWeb.HomeLiveTest do
     assert has_element?(view, ~s(button[aria-controls="mobile-menu"][aria-expanded="false"]))
   end
 
+  test "contact lists GitHub and LinkedIn", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert has_element?(view, ~s(#contact a[href="https://github.com/normanargueta"]))
+    assert has_element?(view, ~s(#contact a[href="https://www.linkedin.com/in/norman-argueta/"]))
+  end
+
   test "hero has a decorative 3D mount the LiveView won't patch", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 
