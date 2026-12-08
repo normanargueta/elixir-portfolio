@@ -102,10 +102,22 @@ defmodule Portfolio.Projects do
         "A weather station built while working through the book \"Build a Weather Station " <>
           "with Elixir and Nerves\". Nerves firmware on a Raspberry Pi reads temperature, " <>
           "pressure, air quality and light sensors and publishes readings over HTTP to a " <>
-          "Phoenix API, which stores them in TimescaleDB for Grafana dashboards. Organized as " <>
-          "a poncho project: firmware, web app and publisher library.",
-      tags: ["Elixir", "Phoenix", "Nerves", "IoT"],
-      repo_url: "https://github.com/normanargueta/elixir-nerves-weather-station"
+          "Phoenix API, which stores them in TimescaleDB. On top of that sits a live " <>
+          "dashboard built with Hologram: each saved reading is broadcast and pushed to " <>
+          "every open tab, with no refresh. Organized as a poncho project: firmware, web " <>
+          "app and publisher library.",
+      tags: ["Elixir", "Phoenix", "Nerves", "IoT", "Hologram"],
+      repo_url: "https://github.com/normanargueta/elixir-nerves-weather-station",
+      post_url:
+        "https://www.linkedin.com/posts/norman-argueta_elixir-hologram-nerves-ugcPost-7470459056248336385-HSfG/",
+      screenshots: [
+        %{
+          src: "/images/projects/nerves-weather-station.webp",
+          alt:
+            "Two browser windows showing the same Weather Station dashboard: temperature, " <>
+              "pressure, altitude and light cards above a live feed of readings, in sync"
+        }
+      ]
     },
     %Project{
       slug: "phoenix-load-test",
