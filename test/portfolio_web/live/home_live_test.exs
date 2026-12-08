@@ -45,6 +45,15 @@ defmodule PortfolioWeb.HomeLiveTest do
     assert has_element?(view, ~s(button[aria-controls="mobile-menu"][aria-expanded="false"]))
   end
 
+  test "hero has a decorative 3D mount the LiveView won't patch", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert has_element?(
+             view,
+             ~s(#hero #hero-canvas[phx-hook="Hero"][phx-update="ignore"][aria-hidden="true"])
+           )
+  end
+
   describe "gallery and filters" do
     test "shows a card per project and a button per filter tag", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/")

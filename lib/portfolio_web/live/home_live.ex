@@ -57,8 +57,15 @@ defmodule PortfolioWeb.HomeLive do
               </a>
             </div>
           </div>
-          <%!-- Three.js canvas mounts here in STO-33 --%>
-          <div id="hero-visual" class="size-48 shrink-0 md:size-80" aria-hidden="true"></div>
+          <%!-- Three.js owns this element (assets/js/hooks/hero.js); LiveView must not patch it --%>
+          <div
+            id="hero-canvas"
+            phx-hook="Hero"
+            phx-update="ignore"
+            aria-hidden="true"
+            class="size-56 shrink-0 md:size-80"
+          >
+          </div>
         </div>
       </section>
 

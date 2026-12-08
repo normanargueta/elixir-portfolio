@@ -80,9 +80,14 @@ defmodule Portfolio.MixProject do
   defp aliases do
     [
       setup: ["deps.get", "assets.setup", "assets.build"],
-      "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
+      "assets.setup": [
+        "tailwind.install --if-missing",
+        "esbuild.install --if-missing",
+        "cmd --cd assets npm ci"
+      ],
       "assets.build": ["compile", "tailwind portfolio", "esbuild portfolio"],
       "assets.deploy": [
+        "cmd --cd assets npm ci",
         "tailwind portfolio --minify",
         "esbuild portfolio --minify",
         "phx.digest"
