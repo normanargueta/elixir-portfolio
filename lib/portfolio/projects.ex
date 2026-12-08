@@ -55,6 +55,20 @@ defmodule Portfolio.Projects do
       ]
     },
     %Project{
+      slug: "elixir-claude-agents",
+      name: "Elixir Claude Agents",
+      summary:
+        "AI agents built from scratch in plain Elixir on the Anthropic Messages API, in " <>
+          "eight modules. A tool-calling agent, plus a code agent where the model writes " <>
+          "Elixir that runs under an AST module allowlist and a supervised Task timeout. " <>
+          "Retrieval over local docs with Bumblebee and Nx embeddings, multi-agent setups, " <>
+          "a hand-written MCP client and server, a Plug and Bandit web UI that streams each " <>
+          "agent step over server-sent events, and :telemetry for token and cost totals. " <>
+          "It ends in a research-assistant capstone.",
+      tags: ["Elixir", "AI", "MCP", "Nx"],
+      repo_url: "https://github.com/normanargueta/elixir-claude-agents"
+    },
+    %Project{
       slug: "gem-el-salvador",
       name: "Global Elixir Meetup · El Salvador",
       summary:
