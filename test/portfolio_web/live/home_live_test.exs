@@ -45,6 +45,31 @@ defmodule PortfolioWeb.HomeLiveTest do
     assert has_element?(view, ~s(button[aria-controls="mobile-menu"][aria-expanded="false"]))
   end
 
+  test "choosing a mobile menu link closes the menu and resets aria-expanded", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert has_element?(view, ~s(#mobile-menu-button[aria-expanded="false"]))
+
+    [on_click] =
+      view
+      |> render()
+      |> LazyHTML.from_document()
+      |> LazyHTML.query("#mobile-menu")
+      |> LazyHTML.attribute("phx-click")
+
+    commands = Jason.decode!(on_click)
+    assert ["hide", %{"to" => "#mobile-menu"}] in commands
+
+    assert Enum.any?(commands, fn
+             ["set_attr", %{"to" => "#mobile-menu-button", "attr" => ["aria-expanded", "false"]}] ->
+               true
+
+             _ ->
+               false
+           end),
+           "menu links must set aria-expanded back to false: #{on_click}"
+  end
+
   test "contact lists GitHub and LinkedIn", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 

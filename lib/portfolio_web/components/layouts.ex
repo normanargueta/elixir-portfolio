@@ -61,6 +61,7 @@ defmodule PortfolioWeb.Layouts do
         </ul>
 
         <button
+          id="mobile-menu-button"
           type="button"
           class="inline-flex size-11 items-center justify-center rounded-lg border border-line-strong md:hidden"
           aria-label="Menu"
@@ -78,7 +79,10 @@ defmodule PortfolioWeb.Layouts do
       <ul
         id="mobile-menu"
         class="hidden border-t border-line px-4 pb-4 md:hidden"
-        phx-click={JS.hide(to: "#mobile-menu")}
+        phx-click={
+          JS.hide(to: "#mobile-menu")
+          |> JS.set_attribute({"aria-expanded", "false"}, to: "#mobile-menu-button")
+        }
       >
         <li :for={{label, href} <- @nav_links}>
           <a href={nav_href(href)} class="block py-3 text-base-content/90">{label}</a>

@@ -26,8 +26,20 @@ function wireframe(radius, detail, color, opacity) {
   return new LineSegments(edges, material)
 }
 
+// three.js needs WebGL2. Probe first: letting WebGLRenderer fail would log
+// console errors. Release the probe so it doesn't count toward the
+// browser's context limit.
+function webgl2Available() {
+  const probe = document.createElement("canvas").getContext("webgl2")
+  if (!probe) return false
+  probe.getExtension("WEBGL_lose_context")?.loseContext()
+  return true
+}
+
 export const Hero = {
   mounted() {
+    if (!webgl2Available()) return // No WebGL: the headline stands on its own.
+
     let renderer
     try {
       renderer = new WebGLRenderer({antialias: true, alpha: true, powerPreference: "low-power"})
