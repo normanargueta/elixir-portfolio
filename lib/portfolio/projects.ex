@@ -20,7 +20,15 @@ defmodule Portfolio.Projects do
       tags: ["Elixir", "Phoenix", "LiveView", "OTP"],
       repo_url: "https://github.com/normanargueta/live_route",
       post_url:
-        "https://www.linkedin.com/posts/norman-argueta_elixir-phoenix-otp-ugcPost-7464795034027188224-h0H5/"
+        "https://www.linkedin.com/posts/norman-argueta_elixir-phoenix-otp-ugcPost-7464795034027188224-h0H5/",
+      screenshots: [
+        %{
+          src: "/images/projects/live-route.webp",
+          alt:
+            "Dark map of El Salvador with colored intercity routes, about twenty driver pins " <>
+              "in motion, and a live panel listing each driver's coordinates"
+        }
+      ]
     },
     %Project{
       slug: "dungeon-telemetry",
