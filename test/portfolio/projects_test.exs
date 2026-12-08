@@ -72,7 +72,7 @@ defmodule Portfolio.ProjectsTest do
 
   describe "Project struct" do
     test "defaults optional fields" do
-      assert %Project{repo_url: nil, demo_url: nil, screenshots: []} = @a
+      assert %Project{repo_url: nil, demo_url: nil, post_url: nil, screenshots: []} = @a
     end
   end
 end

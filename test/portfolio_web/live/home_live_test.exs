@@ -124,6 +124,8 @@ defmodule PortfolioWeb.HomeLiveTest do
       assert has_element?(view, ~s(#project-meetup a[href="/projects/meetup"]))
       assert has_element?(view, ~s(#project-meetup a[href="https://example.com/meetup-demo"]))
       assert has_element?(view, ~s(#project-telemetry img[alt="Telemetry dashboard"]))
+      assert has_element?(view, ~s(#project-meetup a[href="https://example.com/meetup-post"]))
+      refute has_element?(view, ~s(#project-weather a[href="https://example.com/meetup-post"]))
     end
 
     test "card without demo_url or screenshots renders no empty link or img", %{conn: conn} do

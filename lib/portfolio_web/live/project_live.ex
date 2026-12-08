@@ -25,7 +25,10 @@ defmodule PortfolioWeb.ProjectLive do
           <li :for={tag <- @project.tags} class="font-mono text-sm text-secondary">#{tag}</li>
         </ul>
         <p class="mt-6 text-lg leading-relaxed text-muted">{@project.summary}</p>
-        <div :if={@project.repo_url || @project.demo_url} class="mt-6 flex flex-wrap gap-3">
+        <div
+          :if={@project.repo_url || @project.demo_url || @project.post_url}
+          class="mt-6 flex flex-wrap gap-3"
+        >
           <a
             :if={@project.repo_url}
             href={@project.repo_url}
@@ -34,6 +37,13 @@ defmodule PortfolioWeb.ProjectLive do
             Code
           </a>
           <a :if={@project.demo_url} href={@project.demo_url} class="btn btn-primary">Live demo</a>
+          <a
+            :if={@project.post_url}
+            href={@project.post_url}
+            class="btn btn-outline border-line-strong"
+          >
+            LinkedIn post
+          </a>
         </div>
         <div :if={@project.screenshots != []} class="mt-10 flex flex-col gap-6">
           <figure :for={shot <- @project.screenshots}>

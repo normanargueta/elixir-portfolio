@@ -4,7 +4,16 @@ defmodule Portfolio.Projects.Project do
   """
 
   @enforce_keys [:slug, :name, :summary, :tags]
-  defstruct [:slug, :name, :summary, :tags, repo_url: nil, demo_url: nil, screenshots: []]
+  defstruct [
+    :slug,
+    :name,
+    :summary,
+    :tags,
+    repo_url: nil,
+    demo_url: nil,
+    post_url: nil,
+    screenshots: []
+  ]
 
   @type screenshot :: %{src: String.t(), alt: String.t()}
 
@@ -15,6 +24,7 @@ defmodule Portfolio.Projects.Project do
           tags: [String.t()],
           repo_url: String.t() | nil,
           demo_url: String.t() | nil,
+          post_url: String.t() | nil,
           screenshots: [screenshot()]
         }
 end

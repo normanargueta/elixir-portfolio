@@ -86,10 +86,16 @@ defmodule PortfolioWeb.ProjectComponents do
         <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Technologies">
           <li :for={tag <- @project.tags} class="font-mono text-xs text-secondary">#{tag}</li>
         </ul>
-        <div :if={@project.repo_url || @project.demo_url} class="flex gap-4 text-sm">
+        <div
+          :if={@project.repo_url || @project.demo_url || @project.post_url}
+          class="flex flex-wrap gap-x-4 gap-y-1 text-sm"
+        >
           <a :if={@project.repo_url} href={@project.repo_url} class="link link-secondary">Code</a>
           <a :if={@project.demo_url} href={@project.demo_url} class="link link-secondary">
             Live demo
+          </a>
+          <a :if={@project.post_url} href={@project.post_url} class="link link-secondary">
+            LinkedIn post
           </a>
         </div>
       </div>

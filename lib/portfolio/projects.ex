@@ -18,7 +18,9 @@ defmodule Portfolio.Projects do
           "the first page load and to Phoenix PubSub as a stream for live updates. A LiveView " <>
           "pushes them to a Mapbox map through a JS hook. No database.",
       tags: ["Elixir", "Phoenix", "LiveView", "OTP"],
-      repo_url: "https://github.com/normanargueta/live_route"
+      repo_url: "https://github.com/normanargueta/live_route",
+      post_url:
+        "https://www.linkedin.com/posts/norman-argueta_elixir-phoenix-otp-ugcPost-7464795034027188224-h0H5/"
     },
     %Project{
       slug: "dungeon-telemetry",

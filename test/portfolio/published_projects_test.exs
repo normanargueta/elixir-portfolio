@@ -16,7 +16,7 @@ defmodule Portfolio.PublishedProjectsTest do
       assert String.trim(project.summary) != "", "#{project.slug}: empty summary"
       assert project.tags != [], "#{project.slug}: no tags"
 
-      for url <- [project.repo_url, project.demo_url], url do
+      for url <- [project.repo_url, project.demo_url, project.post_url], url do
         assert url =~ ~r{^https://}, "#{project.slug}: non-https link #{url}"
       end
 

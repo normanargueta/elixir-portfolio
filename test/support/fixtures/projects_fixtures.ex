@@ -21,7 +21,8 @@ defmodule Portfolio.ProjectsFixtures do
       summary: "A LiveView fixture.",
       tags: ["Elixir", "LiveView"],
       repo_url: "https://example.com/meetup",
-      demo_url: "https://example.com/meetup-demo"
+      demo_url: "https://example.com/meetup-demo",
+      post_url: "https://example.com/meetup-post"
     }
 
   def telemetry,

@@ -30,6 +30,7 @@ defmodule PortfolioWeb.ProjectLiveTest do
 
     assert has_element?(view, ~s(#case-study a[href="https://example.com/meetup"]))
     assert has_element?(view, ~s(#case-study a[href="https://example.com/meetup-demo"]))
+    assert has_element?(view, ~s(#case-study a[href="https://example.com/meetup-post"]))
   end
 
   test "project without links or screenshots renders cleanly", %{conn: conn} do
