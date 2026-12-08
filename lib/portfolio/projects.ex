@@ -37,10 +37,22 @@ defmodule Portfolio.Projects do
         "Game telemetry ingestion. Game clients POST batches of events to a Phoenix endpoint " <>
           "on Bandit, which publishes each event to Kafka keyed by session, so a session's " <>
           "events stay in order within one partition. A Broadway pipeline consumes them. " <>
-          "Redpanda stands in for Kafka locally. Early stage, with a roadmap toward " <>
-          "idempotent publishing, a dead-letter topic and a LiveView dashboard.",
+          "Redpanda stands in for Kafka locally. The demo drives it with Dungeon Pulse, a " <>
+          "small arcade game that streams kill, damage and wave events as you play. Early " <>
+          "stage, with a roadmap toward idempotent publishing, a dead-letter topic and a " <>
+          "LiveView dashboard.",
       tags: ["Elixir", "Phoenix", "Kafka", "Broadway"],
-      repo_url: "https://github.com/normanargueta/dungeon_telemetry"
+      repo_url: "https://github.com/normanargueta/dungeon_telemetry",
+      post_url:
+        "https://www.linkedin.com/posts/norman-argueta_elixir-gamedev-kafka-ugcPost-7517986012078264320-iQiE/",
+      screenshots: [
+        %{
+          src: "/images/projects/dungeon-telemetry.webp",
+          alt:
+            "The Dungeon Pulse arcade game running over an IEx session that logs each " <>
+              "telemetry event as the pipeline processes it"
+        }
+      ]
     },
     %Project{
       slug: "gem-el-salvador",
