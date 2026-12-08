@@ -48,7 +48,7 @@ defmodule PortfolioWeb.HomeLive do
               Elixir engineer building fault-tolerant things.
             </h1>
             <p class="max-w-xl text-lg leading-relaxed text-muted">
-              [One-line intro: what you build and what you're looking for.]
+              I build distributed systems, real-time applications and practical software with Elixir, OTP, Phoenix and LiveView.
             </p>
             <div class="flex flex-wrap gap-3">
               <a href="#projects" class="btn btn-primary">See projects</a>
@@ -73,7 +73,7 @@ defmodule PortfolioWeb.HomeLive do
         <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-10">
           <h2 class="text-2xl font-bold">About</h2>
           <p class="mt-4 max-w-2xl leading-relaxed text-muted">
-            [A short paragraph about you: background, what you enjoy building, what you're learning.]
+            I'm a software engineer in El Salvador. Before Elixir I shipped work in JavaScript and React, Python, Rust and Flutter, and spent time on game backends. Now I build small, focused systems to go deep on the BEAM: supervision trees, back-pressure pipelines and real-time interfaces. I also built the site for the Global Elixir Meetup in San Salvador.
           </p>
         </div>
       </section>

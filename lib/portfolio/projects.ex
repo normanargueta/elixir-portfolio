@@ -7,7 +7,74 @@ defmodule Portfolio.Projects do
 
   alias Portfolio.Projects.Project
 
-  @projects []
+  @projects [
+    %Project{
+      slug: "live-route",
+      name: "LiveRoute",
+      summary:
+        "A real-time fleet tracker: 20 simulated drivers move along intercity routes across " <>
+          "El Salvador, and every connected browser sees them move live. Each driver is its own " <>
+          "supervised GenServer under a DynamicSupervisor. Positions go to ETS as a snapshot for " <>
+          "the first page load and to Phoenix PubSub as a stream for live updates. A LiveView " <>
+          "pushes them to a Mapbox map through a JS hook. No database.",
+      tags: ["Elixir", "Phoenix", "LiveView", "OTP"],
+      repo_url: "https://github.com/normanargueta/live_route"
+    },
+    %Project{
+      slug: "dungeon-telemetry",
+      name: "Dungeon Telemetry",
+      summary:
+        "Game telemetry ingestion. Game clients POST batches of events to a Phoenix endpoint " <>
+          "on Bandit, which publishes each event to Kafka keyed by session, so a session's " <>
+          "events stay in order within one partition. A Broadway pipeline consumes them. " <>
+          "Redpanda stands in for Kafka locally. Early stage, with a roadmap toward " <>
+          "idempotent publishing, a dead-letter topic and a LiveView dashboard.",
+      tags: ["Elixir", "Phoenix", "Kafka", "Broadway"],
+      repo_url: "https://github.com/normanargueta/dungeon_telemetry"
+    },
+    %Project{
+      slug: "gem-el-salvador",
+      name: "Global Elixir Meetup · El Salvador",
+      summary:
+        "The site for the San Salvador edition of the Global Elixir Meetup (September 2025). " <>
+          "A Phoenix LiveView app in Spanish with the event details, the local team and the " <>
+          "other cities taking part. Data is static, so there is no database, and it is " <>
+          "deployed on Fly.io.",
+      tags: ["Elixir", "Phoenix", "LiveView"],
+      demo_url: "https://elixir-meetup-app.fly.dev",
+      screenshots: [
+        %{
+          src: "/images/projects/gem-el-salvador.webp",
+          alt:
+            "Landing page of the Global Elixir Meetup El Salvador site: a Spanish headline, " <>
+              "event dates and an Elixir potion jar illustration"
+        }
+      ]
+    },
+    %Project{
+      slug: "nerves-weather-station",
+      name: "Nerves Weather Station",
+      summary:
+        "A weather station built while working through the book \"Build a Weather Station " <>
+          "with Elixir and Nerves\". Nerves firmware on a Raspberry Pi reads temperature, " <>
+          "pressure, air quality and light sensors and publishes readings over HTTP to a " <>
+          "Phoenix API, which stores them in TimescaleDB for Grafana dashboards. Organized as " <>
+          "a poncho project: firmware, web app and publisher library.",
+      tags: ["Elixir", "Phoenix", "Nerves", "IoT"],
+      repo_url: "https://github.com/normanargueta/elixir-nerves-weather-station"
+    },
+    %Project{
+      slug: "phoenix-load-test",
+      name: "Phoenix Load Test",
+      summary:
+        "A Phoenix JSON API with a built-in mix task for load testing. mix load_test " <>
+          "seeds users, runs a k6 script in Docker that ramps to 50 virtual users, checks " <>
+          "p95 latency and error-rate thresholds, then cleans up. It handles Docker " <>
+          "networking differences between macOS and Linux.",
+      tags: ["Elixir", "Phoenix", "Ecto", "k6"],
+      repo_url: "https://github.com/normanargueta/elixir-phoenix-load-test"
+    }
+  ]
 
   @doc """
   All projects, in display order.
