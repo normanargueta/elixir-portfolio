@@ -73,7 +73,7 @@ defmodule PortfolioWeb.HomeLive do
         <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-10">
           <h2 class="text-2xl font-bold">About</h2>
           <p class="mt-4 max-w-2xl leading-relaxed text-muted">
-            I'm a software engineer in El Salvador. Before Elixir I shipped work in JavaScript and React, Python, Rust and Flutter, and spent time on game backends. Now I build small, focused systems to go deep on the BEAM: supervision trees, back-pressure pipelines and real-time interfaces. I also built the site for the Global Elixir Meetup in San Salvador.
+            I'm a Lead Software Engineer who builds web applications and developer tools. These days I build with Elixir and OTP: real-time interfaces, data pipelines and apps that keep running when parts of them fail.
           </p>
         </div>
       </section>
