@@ -20,6 +20,15 @@ defmodule PortfolioWeb.ProjectLive do
         <.link navigate={~p"/#projects"} class="font-mono text-sm text-muted hover:text-primary">
           ← Back to projects
         </.link>
+        <%!-- Three.js owns this element (assets/js/hooks/case_header.js); LiveView must not patch it --%>
+        <div
+          id="case-header"
+          phx-hook="CaseHeader"
+          phx-update="ignore"
+          aria-hidden="true"
+          data-scene={@project.slug}
+        >
+        </div>
         <h1 class="mt-6 text-3xl font-bold sm:text-4xl">{@project.name}</h1>
         <ul class="mt-4 flex flex-wrap gap-3" aria-label="Technologies">
           <li :for={tag <- @project.tags} class="font-mono text-sm text-secondary">#{tag}</li>

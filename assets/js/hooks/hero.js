@@ -12,7 +12,6 @@
 import {
   AdditiveBlending,
   BufferGeometry,
-  CanvasTexture,
   Color,
   EdgesGeometry,
   Group,
@@ -33,6 +32,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three"
+import {glowTexture, webgl2Available} from "../three/common"
 
 const COLOR = {
   accent: 0xa78bfa, // --color-primary
@@ -73,30 +73,6 @@ const REASONS = [
 
 const ease = p => 1 - Math.pow(1 - p, 3)
 const pick = list => list[Math.floor(Math.random() * list.length)]
-
-// three.js needs WebGL2. Probe first: letting WebGLRenderer fail would log
-// console errors. Release the probe so it doesn't count toward the
-// browser's context limit.
-function webgl2Available() {
-  const probe = document.createElement("canvas").getContext("webgl2")
-  if (!probe) return false
-  probe.getExtension("WEBGL_lose_context")?.loseContext()
-  return true
-}
-
-// Soft round sprite texture shared by glows, messages and crash fragments.
-function glowTexture() {
-  const canvas = document.createElement("canvas")
-  canvas.width = canvas.height = 64
-  const g = canvas.getContext("2d")
-  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32)
-  r.addColorStop(0, "rgba(255,255,255,1)")
-  r.addColorStop(0.22, "rgba(255,255,255,.6)")
-  r.addColorStop(1, "rgba(255,255,255,0)")
-  g.fillStyle = r
-  g.fillRect(0, 0, 64, 64)
-  return new CanvasTexture(canvas)
-}
 
 export const Hero = {
   mounted() {
@@ -406,7 +382,7 @@ export const Hero = {
 
   updateLoop() {
     if (this.wantsLoop()) {
-      this.renderer.setAnimationLoop(ms => this.tick(ms))
+      this.renderer.setAnimationLoop(() => this.tick())
     } else {
       this.renderer.setAnimationLoop(null)
       this.renderer.render(this.scene, this.camera) // one still frame
@@ -420,9 +396,9 @@ export const Hero = {
     node.userData.glow.material.color.copy(color)
   },
 
-  tick(ms) {
-    this.timer.update(ms)
-    const dt = Math.min(this.timer.getDelta(), 0.05)
+  tick() {
+    this.timer.update() // own clock; mixing in the loop timestamp gives a negative first delta
+    const dt = Math.min(Math.max(this.timer.getDelta(), 0), 0.05)
     const time = this.timer.getElapsed()
     const calm = this.motionQuery.matches
 

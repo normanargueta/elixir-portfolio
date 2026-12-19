@@ -25,6 +25,15 @@ defmodule PortfolioWeb.ProjectLiveTest do
     assert has_element?(view, ~s(#case-study a[href="/#projects"]))
   end
 
+  test "case study has a decorative themed 3D header for its project", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/projects/weather")
+
+    assert has_element?(
+             view,
+             ~s(#case-study #case-header[phx-hook="CaseHeader"][phx-update="ignore"][aria-hidden="true"][data-scene="weather"])
+           )
+  end
+
   test "shows repo and demo links when present", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/projects/meetup")
 
