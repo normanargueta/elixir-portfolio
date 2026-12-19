@@ -70,9 +70,9 @@ defmodule PortfolioWeb.HomeLive do
       </section>
 
       <section id="about" class="border-t border-line">
-        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-10">
+        <div class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 md:py-24 lg:px-10">
           <h2 class="text-2xl font-bold">About</h2>
-          <p class="mt-4 max-w-2xl leading-relaxed text-muted">
+          <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-balance text-muted sm:text-xl">
             I'm a Lead Software Engineer who builds web applications and developer tools. These days I build with Elixir and OTP: real-time interfaces, data pipelines and apps that keep running when parts of them fail.
           </p>
         </div>
