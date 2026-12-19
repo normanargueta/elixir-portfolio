@@ -9,6 +9,28 @@ defmodule Portfolio.Projects do
 
   @projects [
     %Project{
+      slug: "mnemoji",
+      name: "mnemoji",
+      summary:
+        "A bilingual (Spanish and English) app for learning all 2,136 Jōyō kanji with " <>
+          "curated mnemonics and community discussion. Browse, search and filter by JLPT " <>
+          "level, stroke count and radical; save kanji; and discuss them in nested, scored " <>
+          "threads with reporting and moderation. Built on Phoenix LiveView and the Ash " <>
+          "Framework with Postgres, email and Google sign-in, Oban jobs for image " <>
+          "processing, and a GraphQL API with token sessions that shares the same rules " <>
+          "as the web app.",
+      tags: ["Elixir", "Phoenix", "LiveView", "Ash", "GraphQL"],
+      demo_url: "https://mnemoji.app",
+      screenshots: [
+        %{
+          src: "/images/projects/mnemoji.webp",
+          alt:
+            "mnemoji home page in Spanish: a kanji search box, filters for availability, " <>
+              "JLPT level, stroke count and radical, and a grid of the 2,136 kanji"
+        }
+      ]
+    },
+    %Project{
       slug: "live-route",
       name: "LiveRoute",
       summary:
