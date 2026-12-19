@@ -63,7 +63,7 @@ defmodule PortfolioWeb.HomeLive do
             phx-hook="Hero"
             phx-update="ignore"
             aria-hidden="true"
-            class="size-56 shrink-0 md:size-80"
+            class="w-full max-w-sm shrink-0 md:w-[26rem] md:max-w-none lg:w-[30rem]"
           >
           </div>
         </div>
