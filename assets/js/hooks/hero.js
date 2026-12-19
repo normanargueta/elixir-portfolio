@@ -155,9 +155,14 @@ export const Hero = {
       "border border-line bg-base-200 px-2 py-1 font-mono text-xs text-base-content opacity-0 transition-opacity"
     this.stage.append(canvas, this.tip)
 
+    // The log sits over the bottom of the stage, centred under the tree, so the
+    // hero column is exactly the square and lines up with the headline.
     this.logEl = document.createElement("div")
-    this.logEl.className = "h-[4.8em] overflow-hidden font-mono text-[11px] leading-[1.6] text-muted sm:text-xs"
-    this.el.append(this.stage, this.logEl)
+    this.logEl.className =
+      "pointer-events-none absolute bottom-1 left-1/2 h-[4.8em] w-[min(100%,25rem)] -translate-x-1/2 " +
+      "overflow-hidden font-mono text-[11px] leading-[1.6] text-muted sm:text-xs"
+    this.stage.append(this.logEl)
+    this.el.append(this.stage)
   },
 
   log(text, kind = "info") {
@@ -177,7 +182,7 @@ export const Hero = {
     this.scene = new Scene()
     this.camera = new PerspectiveCamera(38, 1, 0.1, 100)
     this.camera.position.set(0, 0.85, 7.6)
-    this.camera.lookAt(0, 0.15, 0)
+    this.camera.lookAt(0, -0.2, 0) // lift the tree to leave room for the log below it
     this.world = new Group()
     this.scene.add(this.world)
     this.glow = glowTexture()
