@@ -62,9 +62,11 @@ defmodule PortfolioWeb.ProjectComponents do
     assigns = assign(assigns, :shot, List.first(assigns.project.screenshots))
 
     ~H"""
+    <%!-- The title link stretches over the whole card (after:inset-0), so a click
+         anywhere opens the case study. Outside links sit above it (relative z-10). --%>
     <article
       id={"project-#{@project.slug}"}
-      class="group flex flex-col overflow-hidden rounded-box border border-line bg-base-200 transition-colors duration-150 hover:border-line-strong"
+      class="group relative flex flex-col overflow-hidden rounded-box border border-line bg-base-200 transition-colors duration-150 hover:border-primary/60 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary"
     >
       <img
         :if={@shot}
@@ -77,7 +79,7 @@ defmodule PortfolioWeb.ProjectComponents do
         <h3 class="text-lg font-bold">
           <.link
             navigate={~p"/projects/#{@project.slug}"}
-            class="hover:text-primary focus-visible:text-primary"
+            class="after:absolute after:inset-0 group-hover:text-primary focus-visible:outline-none"
           >
             {@project.name}
           </.link>
@@ -86,15 +88,35 @@ defmodule PortfolioWeb.ProjectComponents do
         <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Technologies">
           <li :for={tag <- @project.tags} class="font-mono text-xs text-secondary">#{tag}</li>
         </ul>
-        <div
-          :if={@project.repo_url || @project.demo_url || @project.post_url}
-          class="flex flex-wrap gap-x-4 gap-y-1 text-sm"
-        >
-          <a :if={@project.repo_url} href={@project.repo_url} class="link link-secondary">Code</a>
-          <a :if={@project.demo_url} href={@project.demo_url} class="link link-secondary">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <%!-- Visual cue only: the stretched title link is the keyboard target --%>
+          <.link
+            navigate={~p"/projects/#{@project.slug}"}
+            class="case-study-link font-mono text-primary group-hover:underline"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            Case study →
+          </.link>
+          <a
+            :if={@project.repo_url}
+            href={@project.repo_url}
+            class="link link-secondary relative z-10"
+          >
+            Code
+          </a>
+          <a
+            :if={@project.demo_url}
+            href={@project.demo_url}
+            class="link link-secondary relative z-10"
+          >
             Live demo
           </a>
-          <a :if={@project.post_url} href={@project.post_url} class="link link-secondary">
+          <a
+            :if={@project.post_url}
+            href={@project.post_url}
+            class="link link-secondary relative z-10"
+          >
             LinkedIn post
           </a>
         </div>

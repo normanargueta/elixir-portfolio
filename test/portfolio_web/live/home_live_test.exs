@@ -153,6 +153,22 @@ defmodule PortfolioWeb.HomeLiveTest do
       refute has_element?(view, ~s(#project-weather a[href="https://example.com/meetup-post"]))
     end
 
+    test "every card has a visible case study link and a full-card click target", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/")
+
+      for slug <- ~w(weather meetup telemetry bare) do
+        assert view
+               |> element(~s(#project-#{slug} a[href="/projects/#{slug}"].case-study-link))
+               |> render() =~ "Case study"
+
+        # the title link stretches over the whole card
+        assert has_element?(
+                 view,
+                 ~s(#project-#{slug} h3 a[href="/projects/#{slug}"][class*="after:inset-0"])
+               )
+      end
+    end
+
     test "card without demo_url or screenshots renders no empty link or img", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/")
 
